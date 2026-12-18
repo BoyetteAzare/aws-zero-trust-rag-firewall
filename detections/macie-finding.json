@@ -1,0 +1,154 @@
+{
+    "findings": [
+        {
+            "accountId": "838839453821",
+            "archived": false,
+            "category": "CLASSIFICATION",
+            "classificationDetails": {
+                "detailedResultsLocation": "s3://[export-config-not-set]/AWSLogs/838839453821/Macie/us-east-1/694199d8ca9ba5271feaff8c7bb25713/838839453821/d0b37a22-621c-3da7-bba4-943ca1f067ae.jsonl.gz",
+                "jobArn": "arn:aws:macie2:us-east-1:838839453821:classification-job/694199d8ca9ba5271feaff8c7bb25713",
+                "jobId": "694199d8ca9ba5271feaff8c7bb25713",
+                "originType": "SENSITIVE_DATA_DISCOVERY_JOB",
+                "result": {
+                    "additionalOccurrences": false,
+                    "customDataIdentifiers": {
+                        "detections": [],
+                        "totalCount": 0
+                    },
+                    "mimeType": "text/plain",
+                    "sensitiveData": [
+                        {
+                            "category": "PERSONAL_INFORMATION",
+                            "detections": [
+                                {
+                                    "count": 1,
+                                    "occurrences": {
+                                        "lineRanges": [
+                                            {
+                                                "end": 1,
+                                                "start": 1,
+                                                "startColumn": 15
+                                            }
+                                        ]
+                                    },
+                                    "type": "USA_SOCIAL_SECURITY_NUMBER"
+                                }
+                            ],
+                            "totalCount": 1
+                        },
+                        {
+                            "category": "FINANCIAL_INFORMATION",
+                            "detections": [
+                                {
+                                    "count": 1,
+                                    "occurrences": {
+                                        "lineRanges": [
+                                            {
+                                                "end": 2,
+                                                "start": 2,
+                                                "startColumn": 14
+                                            }
+                                        ]
+                                    },
+                                    "type": "CREDIT_CARD_NUMBER"
+                                }
+                            ],
+                            "totalCount": 1
+                        }
+                    ],
+                    "sizeClassified": 59,
+                    "status": {
+                        "code": "COMPLETE"
+                    }
+                }
+            },
+            "count": 1,
+            "createdAt": "2026-12-18T04:23:59.869000+00:00",
+            "description": "The S3 object contains more than one category of sensitive data.",
+            "id": "2088a86323d161b0548b0f0ae6a8e53f",
+            "partition": "aws",
+            "region": "us-east-1",
+            "resourcesAffected": {
+                "s3Bucket": {
+                    "allowsUnencryptedObjectUploads": "TRUE",
+                    "arn": "arn:aws:s3:::ai-sec-lab-rag-docs-v2-838839453821",
+                    "createdAt": "2026-12-12T20:42:29+00:00",
+                    "defaultServerSideEncryption": {
+                        "encryptionType": "aws:kms",
+                        "kmsMasterKeyId": "arn:aws:kms:us-east-1:838839453821:key/775c36b7-3276-4285-9c5f-5865ed213db6"
+                    },
+                    "name": "ai-sec-lab-rag-docs-v2-838839453821",
+                    "owner": {
+                        "displayName": "null",
+                        "id": "83ceb116e138a0c601c9cea1deb58ed697b54a845ea3ca901fa8d61f2d416a7a"
+                    },
+                    "publicAccess": {
+                        "effectivePermission": "NOT_PUBLIC",
+                        "permissionConfiguration": {
+                            "accountLevelPermissions": {
+                                "blockPublicAccess": {
+                                    "blockPublicAcls": false,
+                                    "blockPublicPolicy": false,
+                                    "ignorePublicAcls": false,
+                                    "restrictPublicBuckets": false
+                                }
+                            },
+                            "bucketLevelPermissions": {
+                                "accessControlList": {
+                                    "allowsPublicReadAccess": false,
+                                    "allowsPublicWriteAccess": false
+                                },
+                                "blockPublicAccess": {
+                                    "blockPublicAcls": true,
+                                    "blockPublicPolicy": true,
+                                    "ignorePublicAcls": true,
+                                    "restrictPublicBuckets": true
+                                },
+                                "bucketPolicy": {
+                                    "allowsPublicReadAccess": false,
+                                    "allowsPublicWriteAccess": false
+                                }
+                            }
+                        }
+                    },
+                    "tags": [
+                        {
+                            "key": "Project",
+                            "value": "AI-Sec-Lab"
+                        },
+                        {
+                            "key": "Environment",
+                            "value": "Dev"
+                        }
+                    ]
+                },
+                "s3Object": {
+                    "bucketArn": "arn:aws:s3:::ai-sec-lab-rag-docs-v2-838839453821",
+                    "eTag": "44e5198f096698fe982d6e2e42eed2e2",
+                    "extension": "txt",
+                    "key": "hr-export.txt",
+                    "lastModified": "2026-12-18T03:48:02+00:00",
+                    "path": "ai-sec-lab-rag-docs-v2-838839453821/hr-export.txt",
+                    "publicAccess": false,
+                    "serverSideEncryption": {
+                        "encryptionType": "aws:kms",
+                        "kmsMasterKeyId": "arn:aws:kms:us-east-1:838839453821:key/775c36b7-3276-4285-9c5f-5865ed213db6"
+                    },
+                    "size": 59,
+                    "storageClass": "STANDARD",
+                    "tags": [],
+                    "versionId": "4u1AFvMR1irpYCnDC4vhMu4R7AGJopTQ"
+                }
+            },
+            "sample": false,
+            "schemaVersion": "1.0",
+            "severity": {
+                "description": "High",
+                "score": 3
+            },
+            "title": "The S3 object contains multiple categories of sensitive data",
+            "type": "SensitiveData:S3Object/Multiple",
+            "updatedAt": "2026-12-18T04:23:59.869000+00:00"
+        }
+    ]
+}

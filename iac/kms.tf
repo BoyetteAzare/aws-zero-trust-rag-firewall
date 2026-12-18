@@ -17,8 +17,8 @@ resource "aws_kms_key" "key" {
         }
         Action   = "kms:*"
         Resource = "*"
-      }
-      , {
+      },
+      {
         Sid    = "Allowing S3 to work with kms better"
         Effect = "Allow"
         Principal = {
@@ -28,6 +28,15 @@ resource "aws_kms_key" "key" {
           "kms:Decrypt",
           "kms:GenerateDataKey*"
         ]
+        Resource = "*"
+      },
+      {
+        Sid    = "Allowing Macie Decrypt"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-service-role/macie.amazonaws.com/AWSServiceRoleForAmazonMacie"
+        }
+        Action   = "kms:Decrypt"
         Resource = "*"
       }
     ]

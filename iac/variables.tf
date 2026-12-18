@@ -3,3 +3,4 @@ variable "enable_active_lab" {
   type        = bool
   default     = false
 }
+
