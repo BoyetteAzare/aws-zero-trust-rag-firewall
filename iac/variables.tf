@@ -4,3 +4,8 @@ variable "enable_active_lab" {
   default     = false
 }
 
+variable "budget_alert_email" {
+  description = "Email address for AWS Budget Action notifications"
+  type        = string
+  sensitive   = true
+}
